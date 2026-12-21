@@ -5,8 +5,8 @@ const authRoutes = ["/app"];
 export async function middleware(request: NextRequest) {
   const session = await getToken({
     req: request,
-    // @ts-ignore
-    secret: process.env.AUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
+    secureCookie: request.nextUrl.protocol === "https:",
   });
   const currentPath = request.nextUrl.pathname;
   if (!session && currentPath.startsWith("/app/")) {
@@ -19,5 +19,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  runtime: "nodejs",
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };

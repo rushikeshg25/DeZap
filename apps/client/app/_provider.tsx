@@ -9,7 +9,7 @@ import { ThemeProvider } from '@/components/ui/theme-provider';
 import { SessionProvider } from 'next-auth/react';
 require('@solana/wallet-adapter-react-ui/styles.css');
 import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
-import { PhantomWalletAdapter } from '@solana/wallet-adapter-wallets';
+import { PhantomWalletAdapter } from '@solana/wallet-adapter-phantom';
 import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
 
 import { clusterApiUrl } from '@solana/web3.js';
