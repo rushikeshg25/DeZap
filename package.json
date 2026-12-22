@@ -5,7 +5,8 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "test": "node --experimental-vm-modules --test tests/*.test.mjs"
   },
   "devDependencies": {
     "prettier": "^3.2.5",
@@ -13,11 +14,17 @@
     "typescript": "^5.4.5"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.18.0 || >=24.0.0"
   },
   "packageManager": "yarn@1.22.22",
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "resolutions": {
+    "postcss": "^8.5.35",
+    "**/discord.js/**/undici": "^6.29.1",
+    "**/@solana/web3.js/rpc-websockets": "^9.3.10",
+    "**/@solana/web3.js/jayson": "5.1.0"
+  }
 }

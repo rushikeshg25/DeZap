@@ -52,7 +52,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
     strategy: "jwt",
   },
-  secret: process.env.NEXTAUTH_SECRET as string,
+  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
   callbacks: {
     async session({ session, token }) {
       if (session.user && token.sub) {
@@ -61,14 +61,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
       return session;
     },
-    async jwt({ token, user, trigger, session }) {
-      if (trigger === "update") {
-        return {
-          ...token,
-          ...session.user,
-        };
-      }
-
+    async jwt({ token, user }) {
+      // Session updates are browser input. Identity comes only from authorize().
       if (user) {
         token.id = user.id!;
         //@ts-ignore

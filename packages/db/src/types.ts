@@ -1,7 +1,7 @@
 import {
   NotificationType,
-  Prisma,
-  Notification,
+  type Prisma,
+  type Notification,
   TransactionType,
   OTPType,
 } from '@prisma/client';

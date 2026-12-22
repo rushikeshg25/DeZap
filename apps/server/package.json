@@ -14,17 +14,19 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^4.19.2",
-    "helius-sdk": "^1.3.4",
-    "@metaplex-foundation/js": "^0.20.1",
-    "@metaplex-foundation/mpl-token-metadata": "^3.2.1",
-    "@solana/web3.js": "^1.95.3",
+    "@repo/db": "*",
+    "express": "^4.22.1",
+    "helius-sdk": "^5.0.0",
+    "@metaplex-foundation/mpl-token-metadata": "^4.0.0",
+    "@solana/web3.js": "^1.99.0",
     "cors": "^2.8.5",
     "redis": "^4.7.0",
-    "ws": "^8.18.0"
+    "ws": "^8.19.0",
+    "nodemailer": "^10.0.6",
+    "@metaplex-foundation/umi": "^1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.6.0"
   },
   "devDependencies": {
-    "@repo/db": "*",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "dotenv": "^16.4.5",

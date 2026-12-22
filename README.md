@@ -72,3 +72,22 @@ The client provides the following features:
 - Managing your connected services where you want to receive notifications
 
 
+
+## Dependency checks
+
+Use Node.js 24 or Node.js 22.18+ on the 22.x line. The services load TypeScript exports from the database workspace directly. From the repository root, run
+
+```sh
+corepack yarn install --frozen-lockfile
+corepack yarn workspace @repo/db db:generate
+corepack yarn test
+corepack yarn audit
+corepack yarn lint
+corepack yarn build
+```
+
+The tests use local Solana account fixtures and simulated Helius responses. They do not update any live webhook. The server uses the Helius webhook client with `API_KEY` and `WEBHOOK_ID`. Keep both values on the server.
+
+The Solana wallet adapters use web3.js 1.99. The Yarn resolution for Jayson 5 replaces the older RPC dependency that includes stream-json 1. Run the RPC fixture test when changing this resolution. The application uses the webhook entry point of Helius and the browser wallet adapter. It does not use the Helius transaction helpers or a React Native runtime.
+
+Token notifications read the on-chain name, symbol and mint decimals from Solana devnet. The `/get-metadata` route returns these fields and the metadata URI. It no longer downloads token-controlled URLs on the server, so `json` is null and `jsonLoaded` is false.
