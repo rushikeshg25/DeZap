@@ -50,7 +50,7 @@ app.post('/new-user', async (req: Request, res: Response) => {
   const requestBody = req.body;
   const publicKey = requestBody.publicKey;
   try {
-    const userChannel = await addUserToWebHook(publicKey);
+    await addUserToWebHook(publicKey);
     return res.status(200).json({ msg: 'done' });
   } catch (error) {
     return res.status(500).json({ msg: 'Internal Server Error!' });
